@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="HERONIQ — dashboards, business systems, websites, portfolios and mobile apps. Angular · .NET · SQL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='14' y1='6' x2='50' y2='58'%3E%3Cstop offset='0' stop-color='%23e06a9e'/%3E%3Cstop offset='.52' stop-color='%238475d6'/%3E%3Cstop offset='1' stop-color='%2338a9c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2306070c'/%3E%3Cg transform='translate(8 4)'%3E%3Cpath d='M24 3 42 9v17c0 13.5-7.6 22-18 27C13.6 48 6 39.5 6 26V9Z' fill='none' stroke='url(%23g)' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M16.5 17h4.6v8.6h5.8V17h4.6v20h-4.6v-7.6h-5.8V37h-4.6Z' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
+<title>HERONIQ — أنظمة ولوحات تحكم وتطبيقات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070c; --bg2:#0a0c14; --panel:#0e1019; --panel2:#131625;
+  --ink:#ffffff; --muted:#a9adbf; --faint:#767c90;
+  --line:rgba(255,255,255,.085);
+  --pink:#d95f96; --violet:#8475d6; --cyan:#38a9c6;
+  --grad:linear-gradient(92deg,var(--pink),var(--violet) 52%,var(--cyan));
+  --radius:20px;
+  --pad:clamp(18px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif;
+  line-height:1.65;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+html[dir="ltr"] body{font-family:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif}
+::selection{background:var(--pink);color:#fff}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(6,7,12,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:clamp(12px,3vw,36px);min-height:72px}
+.logo{display:flex;align-items:center;gap:13px;flex:none;min-height:48px;direction:ltr}
+.logo svg{width:38px;height:44px;flex:none}
+.logo b{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.42rem;letter-spacing:.045em;direction:ltr;color:#fff}
+.logo b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot .logo svg{width:34px;height:40px}
+.foot .logo b{font-size:1.24rem}
+nav.main{display:flex;gap:clamp(14px,2.6vw,34px);margin-inline-start:auto}
+nav.main a{color:var(--muted);font-weight:600;font-size:.98rem;padding:10px 2px;transition:color .2s}
+nav.main a:hover{color:#fff}
+.bar-actions{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+nav.main + .bar-actions{margin-inline-start:0}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:.88rem;padding:9px 15px;min-height:40px;transition:.2s}
+.lang button[aria-pressed="true"]{background:#fff;color:#06070c}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:999px;font-weight:800;border:0;text-align:center;
+  padding:13px 26px;min-height:50px;font-size:1rem;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(217,95,150,.2)}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(56,169,198,.22)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-sm{padding:10px 20px;min-height:44px;font-size:.94rem}
+.burger{display:none;background:transparent;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;flex:none;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:2.5px auto;border-radius:2px;transition:.25s}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:10px var(--pad) 20px;background:rgba(6,7,12,.97)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 4px;font-weight:700;font-size:1.08rem;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;margin-top:16px;border-bottom:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(48px,8vw,110px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.24;pointer-events:none}
+.hero::before{width:520px;height:520px;background:rgba(217,95,150,.24);top:-220px;inset-inline-start:-160px;animation:drift1 16s ease-in-out infinite alternate}
+.hero::after{width:520px;height:520px;background:rgba(56,169,198,.21);bottom:-280px;inset-inline-end:-160px;animation:drift2 20s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(70px,46px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-64px,-40px) scale(1.1)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,72px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--muted);font-weight:600;font-size:.9rem;background:rgba(255,255,255,.04)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none}
+h1{
+  font-family:"Cairo","Archivo",sans-serif;font-weight:900;
+  font-size:clamp(2.5rem,6.4vw,5.1rem);line-height:1.18;letter-spacing:-.01em;
+  margin:22px 0 18px;text-wrap:balance;
+}
+html[dir="ltr"] h1{font-family:"Archivo","Cairo",sans-serif;line-height:1.04;letter-spacing:-.02em}
+.lede{color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.28rem);max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 34px}
+.hero-cta .btn{flex:0 1 auto}
+.stack-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--faint);font-weight:600;font-size:.92rem}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:#e8e8f2;font-family:"Archivo",sans-serif;font-weight:700;direction:ltr;background:rgba(255,255,255,.04)}
+
+/* dashboard mockup (original, generic) */
+.mock{position:relative;direction:ltr}
+.window{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.65);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.win-bar i{width:11px;height:11px;border-radius:50%}
+.win-bar i:nth-child(1){background:var(--pink)} .win-bar i:nth-child(2){background:var(--violet)} .win-bar i:nth-child(3){background:var(--cyan)}
+.win-bar .url{margin-left:10px;flex:1;height:22px;border-radius:7px;background:rgba(255,255,255,.06)}
+.win-body{display:grid;grid-template-columns:64px 1fr;min-height:330px}
+.side{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.side i{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07)}
+.side i.on{background:var(--grad)}
+.main-pane{padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:13px}
+.kpi .lab{height:8px;width:62%;border-radius:4px;background:rgba(255,255,255,.22);margin-bottom:11px}
+.kpi .val{height:14px;width:44%;border-radius:5px;background:var(--grad)}
+.kpi:nth-child(2) .val{background:linear-gradient(92deg,var(--violet),var(--cyan))}
+.kpi:nth-child(3) .val{background:linear-gradient(92deg,var(--pink),var(--violet))}
+.chart{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:16px;flex:1;display:flex;align-items:flex-end;gap:4.5%}
+.chart i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--cyan),rgba(132,117,214,.25));min-height:12%}
+.chart i.hot{background:linear-gradient(180deg,var(--pink),rgba(217,95,150,.2))}
+.rows{display:flex;flex-direction:column;gap:9px}
+.rows i{height:11px;border-radius:6px;background:rgba(255,255,255,.09)}
+.rows i:nth-child(1){width:92%}.rows i:nth-child(2){width:74%}.rows i:nth-child(3){width:84%}
+.phone{
+  position:absolute;bottom:-34px;inset-inline-end:-8px;width:118px;
+  background:#0c0e16;border:1px solid rgba(255,255,255,.2);border-radius:24px;
+  padding:14px 12px;box-shadow:0 30px 60px rgba(0,0,0,.7);
+}
+.phone .notch{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 13px}
+.phone .p-hero{height:56px;border-radius:13px;background:var(--grad);margin-bottom:10px}
+.phone i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.14);margin-bottom:8px}
+.phone i:nth-child(4){width:70%}.phone i:nth-child(5){width:84%}
+.phone .p-btn{height:26px;border-radius:9px;background:#fff;margin-top:12px}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:rgba(10,12,20,.86)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-family:"Cairo","Archivo",sans-serif;font-weight:800;font-size:clamp(1.15rem,2.4vw,1.7rem);white-space:nowrap;padding-inline-end:18px;display:flex;align-items:center;gap:18px}
+.marquee span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad);flex:none}
+@keyframes scroll{to{transform:translateX(-50%)}}
+html[dir="rtl"] .marquee-track{animation-name:scroll-rtl}
+@keyframes scroll-rtl{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track,.hero::before,.hero::after{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.sec-tag{color:var(--cyan);font-weight:800;font-size:.95rem;margin-bottom:12px}
+h2{font-family:"Cairo","Archivo",sans-serif;font-weight:900;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.25;text-wrap:balance}
+html[dir="ltr"] h2{font-family:"Archivo","Cairo",sans-serif;line-height:1.1}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.08rem}
+
+/* services */
+.svc{border-top:1px solid var(--line)}
+.svc-row{
+  display:grid;grid-template-columns:74px 1fr 1.1fr 52px;gap:clamp(14px,3vw,40px);align-items:center;
+  padding:clamp(24px,3.4vw,38px) 10px;border-bottom:1px solid var(--line);
+  transition:background .25s;border-radius:6px;
+}
+.svc-row:hover{background:linear-gradient(90deg,rgba(217,95,150,.05),rgba(56,169,198,.05))}
+.svc-num{font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;color:var(--faint);direction:ltr;text-align:start}
+.svc-row h3{font-family:"Cairo","Archivo",sans-serif;font-weight:800;font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.3}
+html[dir="ltr"] .svc-row h3{font-family:"Archivo","Cairo",sans-serif}
+.svc-row p{color:var(--muted)}
+.svc-arrow{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.25s;flex:none}
+.svc-row:hover .svc-arrow{background:var(--grad);border-color:transparent;transform:rotate(-45deg)}
+html[dir="rtl"] .svc-row:hover .svc-arrow{transform:rotate(45deg)}
+.svc-arrow svg{width:19px;height:19px}
+html[dir="rtl"] .svc-arrow svg{transform:scaleX(-1)}
+
+/* work */
+#work{background:rgba(10,12,20,.86);border-block:1px solid var(--line)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3)}
+.card-visual{height:168px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);direction:ltr}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-size:.85rem;font-weight:800;color:var(--cyan)}
+.card h3{font-family:"Cairo","Archivo",sans-serif;font-weight:800;font-size:1.32rem;line-height:1.4}
+html[dir="ltr"] .card h3{font-family:"Archivo","Cairo",sans-serif}
+.card p{color:var(--muted);font-size:.98rem}
+.conf-note{margin-top:26px;color:var(--faint);font-size:.95rem;display:flex;gap:10px;align-items:flex-start}
+.conf-note svg{width:19px;height:19px;flex:none;margin-top:3px;color:var(--violet)}
+/* generic visuals */
+.viz{position:absolute;inset:0;padding:22px}
+.viz .frame{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:13px;height:100%;padding:15px}
+.v-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:100%}
+.v-cal i{border-radius:5px;background:rgba(255,255,255,.09)}
+.v-cal i.on{background:var(--grad)} .v-cal i.soft{background:rgba(56,169,198,.32)}
+.v-phone{display:flex;justify-content:center}
+.v-phone .ph{width:74px;height:100%;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:11px 9px;background:#0b0d16}
+.v-phone .ph b{display:block;height:34px;border-radius:9px;background:var(--grad);margin-bottom:8px}
+.v-phone .ph i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.18);margin-bottom:6px}
+.v-route svg{width:100%;height:100%}
+.v-cols{display:flex;gap:10px;height:100%}
+.v-cols .col{flex:1;display:flex;flex-direction:column;gap:8px}
+.v-cols i{border-radius:8px;background:rgba(255,255,255,.1);height:30px}
+.v-cols .col:nth-child(2) i:first-child{background:linear-gradient(120deg,rgba(217,95,150,.55),rgba(132,117,214,.55))}
+.v-cols .col:nth-child(3) i:first-child{background:linear-gradient(120deg,rgba(132,117,214,.55),rgba(56,169,198,.55))}
+.v-bars{display:flex;align-items:flex-end;gap:8px;height:100%}
+.v-bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,rgba(56,169,198,.65),rgba(132,117,214,.18))}
+.v-bars i.hot{background:linear-gradient(180deg,var(--pink),rgba(217,95,150,.15))}
+.v-menu{display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center}
+.v-menu .row{display:flex;align-items:center;gap:11px}
+.v-menu .thumb{width:34px;height:34px;border-radius:10px;background:var(--grad);flex:none}
+.v-menu .row:nth-child(2) .thumb{background:linear-gradient(120deg,var(--violet),var(--cyan))}
+.v-menu .row:nth-child(3) .thumb{background:linear-gradient(120deg,var(--pink),var(--violet))}
+.v-menu i{height:9px;border-radius:5px;background:rgba(255,255,255,.16);flex:1}
+.v-menu em{width:42px;height:11px;border-radius:6px;background:rgba(56,169,198,.34);flex:none}
+
+/* process + stack */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;background:var(--panel)}
+.step .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.4rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.step h3{font-family:"Cairo","Archivo",sans-serif;font-weight:800;font-size:1.25rem;margin:16px 0 8px}
+html[dir="ltr"] .step h3{font-family:"Archivo","Cairo",sans-serif}
+.step p{color:var(--muted);font-size:.97rem}
+.stack-band{
+  margin-top:clamp(44px,6vw,72px);border:1px solid var(--line);border-radius:26px;
+  padding:clamp(30px,5vw,56px);text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 15% 0%,rgba(217,95,150,.11),transparent 60%),radial-gradient(600px 300px at 85% 100%,rgba(56,169,198,.11),transparent 60%),var(--panel);
+}
+.stack-band p{color:var(--muted);max-width:38em;margin:12px auto 0}
+.stack-big{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,3.5vw,38px);direction:ltr;
+  font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.9rem,5.4vw,3.6rem);letter-spacing:-.01em}
+.stack-big .plus{color:var(--faint);font-weight:600;font-size:.6em}
+
+/* quote */
+#quote{background:rgba(10,12,20,.86);border-top:1px solid var(--line)}
+.quote-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:start}
+.wa-card{margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel)}
+.wa-card h3{font-family:"Cairo","Archivo",sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:6px}
+html[dir="ltr"] .wa-card h3{font-family:"Archivo","Cairo",sans-serif}
+.wa-card p{color:var(--muted);margin-bottom:18px}
+.wa-num{direction:ltr;unicode-bidi:embed;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.04em}
+.btn-wa{background:#22c15e;color:#04150a;box-shadow:0 8px 30px rgba(34,193,94,.25)}
+.btn-wa:hover{transform:translateY(-2px)}
+.btn-wa svg{width:21px;height:21px;flex:none}
+form.quote{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.6vw,40px)}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:8px;font-size:.98rem}
+input,select,textarea{
+  width:100%;background:#090b12;border:1px solid rgba(255,255,255,.16);border-radius:13px;
+  padding:14px 16px;min-height:52px;font-size:1rem;transition:border-color .2s;
+}
+textarea{min-height:118px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,169,198,.15)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a7a7b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center}
+html[dir="ltr"] select{background-position:right 16px center}
+.form-note{color:var(--faint);font-size:.9rem;margin-top:14px;text-align:center}
+form .btn{width:100%}
+.form-err{display:none;color:#ef8fb6;font-weight:700;margin-bottom:14px}
+.form-err.show{display:block}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.foot p{color:var(--faint);font-size:.95rem}
+.foot a.wa-link{color:var(--muted);font-weight:700;padding:10px 2px;display:inline-block}
+.foot a.wa-link:hover{color:#fff}
+
+/* floating whatsapp */
+.float-wa{
+  position:fixed;inset-inline-end:18px;z-index:70;width:58px;height:58px;border-radius:50%;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#22c15e;display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.55);
+  transition:transform .2s;
+}
+.float-wa:hover{transform:translateY(-3px) scale(1.04)}
+.float-wa svg{width:29px;height:29px;fill:#04150a}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:880px){
+  nav.main,.bar .btn{display:none}
+  .burger{display:grid}
+  .hero-grid,.quote-grid{grid-template-columns:1fr}
+  .mock{max-width:560px;margin-inline:auto;width:100%}
+  .svc-row{grid-template-columns:1fr 48px;grid-template-areas:"title arrow" "desc desc"}
+  .svc-num{display:none}
+  .svc-row h3{grid-area:title}.svc-row p{grid-area:desc}.svc-arrow{grid-area:arrow}
+}
+@media (max-width:600px){
+  .work-grid,.steps{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1 1 100%}
+  .phone{display:none}
+  .win-body{grid-template-columns:48px 1fr;min-height:270px}
+  .side{padding:14px 8px}.side i{width:27px;height:27px}
+  .main-pane{padding:14px}
+  .logo svg{width:34px;height:40px}
+  .logo b{font-size:1.14rem}
+  .lang button{padding:9px 12px}
+  .float-wa{width:54px;height:54px;inset-inline-end:14px}
+}
+@media (max-width:420px){
+  .bar{gap:10px}
+  .logo{gap:9px}.logo svg{width:30px;height:35px}
+  .logo b{font-size:1rem;letter-spacing:.03em}
+  .lang button{padding:8px 11px;font-size:.84rem}
+  .burger{width:42px;height:42px}
+}
+@media (max-width:360px){
+  .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
+  .eyebrow{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="HERONIQ">
+      <svg viewBox="0 0 48 56" aria-hidden="true">
+        <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="42" y2="53">
+          <stop offset="0" stop-color="#e06a9e"/><stop offset=".52" stop-color="#8475d6"/><stop offset="1" stop-color="#38a9c6"/>
+        </linearGradient></defs>
+        <path d="M24 3 42 9v17c0 13.5-7.6 22-18 27C13.6 48 6 39.5 6 26V9Z" fill="rgba(132,117,214,.08)" stroke="url(#lg)" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M16.5 17h4.6v8.6h5.8V17h4.6v20h-4.6v-7.6h-5.8V37h-4.6Z" fill="url(#lg)"/>
+      </svg>
+      <b>HERO<span>NIQ</span></b>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+      <a href="#work" data-ar="شغلنا" data-en="Our work">شغلنا</a>
+      <a href="#process" data-ar="بنشتغل إزاي" data-en="How we work">بنشتغل إزاي</a>
+      <a href="#quote" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="bar-actions">
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" id="langAr" aria-pressed="true">عربي</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-grad btn-sm" href="#quote" data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+    <a href="#work" data-ar="شغلنا" data-en="Our work">شغلنا</a>
+    <a href="#process" data-ar="بنشتغل إزاي" data-en="How we work">بنشتغل إزاي</a>
+    <a href="#quote" data-ar="تواصل" data-en="Contact">تواصل</a>
+    <a class="btn btn-grad" href="#quote" data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-ar="شركة تطوير برمجيات — للعملاء في الوطن العربي وأوروبا" data-en="Software studio — for clients across the Arab world &amp; Europe">شركة تطوير برمجيات — للعملاء في الوطن العربي وأوروبا</span></span>
+        <h1>
+          <span data-ar="نبني أنظمة ذكية" data-en="We build smart systems">نبني أنظمة ذكية</span><br>
+          <span class="grad-text" data-ar="تدير شغلك بالكامل" data-en="that run your whole business">تدير شغلك بالكامل</span>
+        </h1>
+        <p class="lede" data-ar="لوحات تحكم، أنظمة إدارة، مواقع، بورتفوليو وتطبيقات موبايل — مصممة على مقاس شغلك، من أول فكرة لحد الإطلاق والدعم." data-en="Dashboards, business systems, websites, portfolios and mobile apps — designed around how your business actually works, from first idea to launch and support.">لوحات تحكم، أنظمة إدارة، مواقع، بورتفوليو وتطبيقات موبايل — مصممة على مقاس شغلك، من أول فكرة لحد الإطلاق والدعم.</p>
+        <div class="hero-cta">
+          <a class="btn btn-grad" href="#quote" data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</a>
+          <a class="btn btn-ghost" href="#work" data-ar="شوف شغلنا" data-en="See our work">شوف شغلنا</a>
+        </div>
+        <div class="stack-row">
+          <span data-ar="بنشتغل بـ" data-en="Built with">بنشتغل بـ</span>
+          <span class="chip">Angular</span><span class="chip">.NET</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="window">
+          <div class="win-bar"><i></i><i></i><i></i><span class="url"></span></div>
+          <div class="win-body">
+            <div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="main-pane">
+              <div class="kpis">
+                <div class="kpi"><div class="lab"></div><div class="val"></div></div>
+                <div class="kpi"><div class="lab"></div><div class="val"></div></div>
+                <div class="kpi"><div class="lab"></div><div class="val"></div></div>
+              </div>
+              <div class="chart">
+                <i style="height:34%"></i><i style="height:52%"></i><i style="height:42%"></i>
+                <i class="hot" style="height:68%"></i><i style="height:58%"></i><i style="height:78%"></i>
+                <i style="height:64%"></i><i class="hot" style="height:92%"></i>
+              </div>
+              <div class="rows"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="notch"></div><div class="p-hero"></div><i></i><i></i><i></i><div class="p-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span data-ar="لوحات تحكم" data-en="Dashboards">لوحات تحكم</span>
+      <span data-ar="أنظمة إدارة" data-en="Business systems">أنظمة إدارة</span>
+      <span data-ar="مواقع إلكترونية" data-en="Websites">مواقع إلكترونية</span>
+      <span data-ar="بورتفوليو" data-en="Portfolios">بورتفوليو</span>
+      <span data-ar="تطبيقات موبايل" data-en="Mobile apps">تطبيقات موبايل</span>
+      <span>Angular</span><span>.NET</span><span>SQL</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag" data-ar="خدماتنا" data-en="What we do">خدماتنا</p>
+        <h2 data-ar="كل اللي شغلك محتاجه، في مكان واحد" data-en="Everything your business needs, in one place">كل اللي شغلك محتاجه، في مكان واحد</h2>
+        <p data-ar="من لوحة تحكم بتوضح أرقامك، لنظام بيدير عملياتك اليومية، لموقع أو تطبيق يوصل لعملائك — بنبني الحل كامل ومتكامل." data-en="From a dashboard that makes your numbers clear, to a system that runs your daily operations, to a website or app that reaches your customers — we build the complete, connected solution.">من لوحة تحكم بتوضح أرقامك، لنظام بيدير عملياتك اليومية، لموقع أو تطبيق يوصل لعملائك — بنبني الحل كامل ومتكامل.</p>
+      </div>
+      <div class="svc">
+        <a class="svc-row" href="#quote">
+          <span class="svc-num">01</span>
+          <h3 data-ar="لوحات تحكم" data-en="Dashboards">لوحات تحكم</h3>
+          <p data-ar="أرقامك وتقاريرك قدامك لحظة بلحظة — مبيعات، حجوزات، مخزون وأداء — عشان قرارك يبقى أسرع وأوضح." data-en="Your numbers and reports in front of you in real time — sales, bookings, stock and performance — so every decision is faster and clearer.">أرقامك وتقاريرك قدامك لحظة بلحظة — مبيعات، حجوزات، مخزون وأداء — عشان قرارك يبقى أسرع وأوضح.</p>
+          <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="svc-row" href="#quote">
+          <span class="svc-num">02</span>
+          <h3 data-ar="أنظمة إدارة" data-en="Business systems">أنظمة إدارة</h3>
+          <p data-ar="أنظمة مصممة على طبيعة شغلك: عضويات، حجوزات، عملاء، مخازن، حسابات وموظفين — بدل الشيتات والدفاتر." data-en="Systems designed around your operation: memberships, bookings, customers, inventory, accounts and staff — instead of spreadsheets and paper.">أنظمة مصممة على طبيعة شغلك: عضويات، حجوزات، عملاء، مخازن، حسابات وموظفين — بدل الشيتات والدفاتر.</p>
+          <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="svc-row" href="#quote">
+          <span class="svc-num">03</span>
+          <h3 data-ar="مواقع إلكترونية" data-en="Websites">مواقع إلكترونية</h3>
+          <p data-ar="موقع سريع وشكله يليق بشركتك، شغال تمام على الموبايل والتابلت والكمبيوتر، وبيحوّل الزوار لعملاء." data-en="A fast website that looks worthy of your company, flawless on phone, tablet and desktop, and turns visitors into customers.">موقع سريع وشكله يليق بشركتك، شغال تمام على الموبايل والتابلت والكمبيوتر، وبيحوّل الزوار لعملاء.</p>
+          <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="svc-row" href="#quote">
+          <span class="svc-num">04</span>
+          <h3 data-ar="بورتفوليو" data-en="Portfolios">بورتفوليو</h3>
+          <p data-ar="اعرض شغلك وخبرتك بشكل احترافي يخلي العميل يثق فيك من أول زيارة — للأفراد والشركات." data-en="Showcase your work and expertise professionally, so clients trust you from the first visit — for individuals and companies.">اعرض شغلك وخبرتك بشكل احترافي يخلي العميل يثق فيك من أول زيارة — للأفراد والشركات.</p>
+          <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="svc-row" href="#quote">
+          <span class="svc-num">05</span>
+          <h3 data-ar="تطبيقات موبايل" data-en="Mobile apps">تطبيقات موبايل</h3>
+          <p data-ar="تطبيق لعملائك أو أعضائك في جيبهم على طول: حجوزات، إشعارات، حسابات وخدمات — متصل بنظامك ولوحة تحكمك." data-en="An app for your customers or members, always in their pocket: bookings, notifications, accounts and services — connected to your system and dashboard.">تطبيق لعملائك أو أعضائك في جيبهم على طول: حجوزات، إشعارات، حسابات وخدمات — متصل بنظامك ولوحة تحكمك.</p>
+          <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag" data-ar="شغلنا" data-en="Our work">شغلنا</p>
+        <h2 data-ar="أنظمة حقيقية شغالة في شركات حقيقية" data-en="Real systems, running in real businesses">أنظمة حقيقية شغالة في شركات حقيقية</h2>
+        <p data-ar="دي أنواع المشاريع اللي بنيناها وسلّمناها. كل مشروع مصمم على مقاس صاحبه — ومشروعك هيبقى كده بالظبط." data-en="These are the kinds of projects we have built and delivered. Each one designed around its owner — yours will be too.">دي أنواع المشاريع اللي بنيناها وسلّمناها. كل مشروع مصمم على مقاس صاحبه — ومشروعك هيبقى كده بالظبط.</p>
+      </div>
+      <div class="work-grid">
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz"><div class="frame"><div class="v-cal">
+            <i></i><i></i><i class="on"></i><i></i><i class="soft"></i><i></i><i></i>
+            <i></i><i class="soft"></i><i></i><i></i><i class="on"></i><i></i><i></i>
+            <i></i><i></i><i></i><i class="soft"></i><i></i><i class="on"></i><i></i>
+          </div></div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="نظام إدارة" data-en="Management system">نظام إدارة</span>
+            <h3 data-ar="نظام إدارة نادٍ اجتماعي" data-en="Social club management system">نظام إدارة نادٍ اجتماعي</h3>
+            <p data-ar="عضويات واشتراكات، حجوزات أنشطة وملاعب، مدفوعات وتقارير — إدارة النادي كله من لوحة واحدة." data-en="Memberships and subscriptions, activity and court bookings, payments and reports — the whole club run from one dashboard.">عضويات واشتراكات، حجوزات أنشطة وملاعب، مدفوعات وتقارير — إدارة النادي كله من لوحة واحدة.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz v-phone"><div class="ph"><b></b><i></i><i></i><i></i></div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="تطبيق موبايل" data-en="Mobile app">تطبيق موبايل</span>
+            <h3 data-ar="تطبيق موبايل لأعضاء النادي" data-en="Mobile app for club members">تطبيق موبايل لأعضاء النادي</h3>
+            <p data-ar="العضو يحجز، يجدد اشتراكه ويتابع أخباره من موبايله — متصل مباشرة بنظام إدارة النادي." data-en="Members book, renew their subscription and follow club news from their phone — connected directly to the club's management system.">العضو يحجز، يجدد اشتراكه ويتابع أخباره من موبايله — متصل مباشرة بنظام إدارة النادي.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz v-route"><div class="frame">
+            <svg viewBox="0 0 300 110" fill="none" aria-hidden="true">
+              <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d95f96"/><stop offset=".55" stop-color="#8475d6"/><stop offset="1" stop-color="#38a9c6"/></linearGradient></defs>
+              <path d="M18 92 C90 20 200 108 282 26" stroke="url(#rg)" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
+              <circle cx="18" cy="92" r="8" fill="#d95f96"/><circle cx="282" cy="26" r="8" fill="#38a9c6"/>
+              <circle cx="150" cy="66" r="5" fill="#8475d6"/>
+            </svg>
+          </div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="منصة حجوزات" data-en="Booking platform">منصة حجوزات</span>
+            <h3 data-ar="منصة حجوزات سفر (OTA)" data-en="Travel booking platform (OTA)">منصة حجوزات سفر (OTA)</h3>
+            <p data-ar="بحث وحجز ودفع أونلاين، مع لوحة تحكم لإدارة الحجوزات والأسعار والعملاء." data-en="Online search, booking and payment, with a dashboard to manage reservations, pricing and customers.">بحث وحجز ودفع أونلاين، مع لوحة تحكم لإدارة الحجوزات والأسعار والعملاء.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz"><div class="frame"><div class="v-cols">
+            <div class="col"><i></i><i></i><i></i></div>
+            <div class="col"><i></i><i></i></div>
+            <div class="col"><i></i><i></i><i></i></div>
+          </div></div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="نظام CRM" data-en="CRM system">نظام CRM</span>
+            <h3 data-ar="نظام إدارة علاقات العملاء" data-en="Customer relationship management">نظام إدارة علاقات العملاء</h3>
+            <p data-ar="كل عميل وكل فرصة بيع وكل متابعة في مكان واحد — فريق المبيعات شايف الصورة كاملة ومفيش عميل بيضيع." data-en="Every customer, deal and follow-up in one place — your sales team sees the full picture and no lead slips away.">كل عميل وكل فرصة بيع وكل متابعة في مكان واحد — فريق المبيعات شايف الصورة كاملة ومفيش عميل بيضيع.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz"><div class="frame"><div class="v-bars">
+            <i style="height:38%"></i><i style="height:56%"></i><i class="hot" style="height:47%"></i>
+            <i style="height:70%"></i><i style="height:62%"></i><i class="hot" style="height:88%"></i><i style="height:79%"></i>
+          </div></div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="نظام ERP" data-en="ERP system">نظام ERP</span>
+            <h3 data-ar="نظام تخطيط موارد الشركة" data-en="Enterprise resource planning">نظام تخطيط موارد الشركة</h3>
+            <p data-ar="مخازن ومشتريات ومبيعات وحسابات وموظفين مربوطين ببعض — رقم واحد صحيح في كل الشركة." data-en="Inventory, purchasing, sales, accounts and HR connected together — one correct number across the whole company.">مخازن ومشتريات ومبيعات وحسابات وموظفين مربوطين ببعض — رقم واحد صحيح في كل الشركة.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true"><div class="viz"><div class="frame"><div class="v-menu">
+            <div class="row"><span class="thumb"></span><i></i><em></em></div>
+            <div class="row"><span class="thumb"></span><i></i><em></em></div>
+            <div class="row"><span class="thumb"></span><i></i><em></em></div>
+          </div></div></div></div>
+          <div class="card-body">
+            <span class="card-cat" data-ar="نظام مطاعم" data-en="Restaurant system">نظام مطاعم</span>
+            <h3 data-ar="نظام إدارة مطعم" data-en="Restaurant management system">نظام إدارة مطعم</h3>
+            <p data-ar="طلبات وطاولات ومنيو ومخزون ومبيعات يومية — المطعم ماشي بنظام من أول طلب لآخر تقرير." data-en="Orders, tables, menu, stock and daily sales — the restaurant runs on a system from first order to final report.">طلبات وطاولات ومنيو ومخزون ومبيعات يومية — المطعم ماشي بنظام من أول طلب لآخر تقرير.</p>
+          </div>
+        </article>
+
+      </div>
+      <p class="conf-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span data-ar="أعمالنا لعملائنا سرية، فبنعرضها هنا بالتصنيف فقط من غير أسماء أو صور — وسرية مشروعك هتكون محفوظة بنفس الطريقة." data-en="Our client work is confidential, so we show it here by category only — no names, no screenshots. Your project gets exactly the same protection.">أعمالنا لعملائنا سرية، فبنعرضها هنا بالتصنيف فقط من غير أسماء أو صور — وسرية مشروعك هتكون محفوظة بنفس الطريقة.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag" data-ar="بنشتغل إزاي" data-en="How we work">بنشتغل إزاي</p>
+        <h2 data-ar="من الفكرة للإطلاق، خطوة بخطوة" data-en="From idea to launch, step by step">من الفكرة للإطلاق، خطوة بخطوة</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div>
+          <h3 data-ar="نسمع ونفهم" data-en="Listen &amp; understand">نسمع ونفهم</h3>
+          <p data-ar="بنقعد معاك ونفهم شغلك ومشاكلك الحالية، ونحدد بالظبط النظام محتاج يعمل إيه." data-en="We sit with you, understand your business and current pain points, and define exactly what the system must do.">بنقعد معاك ونفهم شغلك ومشاكلك الحالية، ونحدد بالظبط النظام محتاج يعمل إيه.</p>
+        </div>
+        <div class="step"><div class="n">02</div>
+          <h3 data-ar="نصمم" data-en="Design">نصمم</h3>
+          <p data-ar="شكل واضح وسهل لفريقك وعملائك، بتشوفه وتراجعه معانا قبل ما نكتب سطر كود واحد." data-en="A clear, easy design for your team and customers — you see and review it with us before we write a single line of code.">شكل واضح وسهل لفريقك وعملائك، بتشوفه وتراجعه معانا قبل ما نكتب سطر كود واحد.</p>
+        </div>
+        <div class="step"><div class="n">03</div>
+          <h3 data-ar="نبني ونختبر" data-en="Build &amp; test">نبني ونختبر</h3>
+          <p data-ar="تطوير بـ Angular و .NET و SQL، مع اختبار كل جزء وتحديثات مستمرة لحد ما تشوف شغلك بيتحقق." data-en="Development with Angular, .NET and SQL, testing every part with regular updates until you see it come to life.">تطوير بـ Angular و .NET و SQL، مع اختبار كل جزء وتحديثات مستمرة لحد ما تشوف شغلك بيتحقق.</p>
+        </div>
+        <div class="step"><div class="n">04</div>
+          <h3 data-ar="نطلق وندعم" data-en="Launch &amp; support">نطلق وندعم</h3>
+          <p data-ar="إطلاق وتدريب لفريقك، وبنفضل معاك بعد الإطلاق للدعم والتطوير كل ما شغلك يكبر." data-en="Launch and training for your team — and we stay with you afterwards for support and growth as your business scales.">إطلاق وتدريب لفريقك، وبنفضل معاك بعد الإطلاق للدعم والتطوير كل ما شغلك يكبر.</p>
+        </div>
+      </div>
+
+      <div class="stack-band">
+        <div class="stack-big"><span>Angular</span><span class="plus">+</span><span class="grad-text">.NET</span><span class="plus">+</span><span>SQL</span></div>
+        <p data-ar="تقنيات قوية ومجرّبة بتبني أنظمة سريعة وآمنة وقابلة للنمو مع شركتك — من أول مستخدم لآلاف المستخدمين." data-en="Proven, powerful technologies that build fast, secure systems that grow with your company — from the first user to thousands.">تقنيات قوية ومجرّبة بتبني أنظمة سريعة وآمنة وقابلة للنمو مع شركتك — من أول مستخدم لآلاف المستخدمين.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section id="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <p class="sec-tag" data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</p>
+        <h2 data-ar="عندك مشروع في دماغك؟" data-en="Have a project in mind?">عندك مشروع في دماغك؟</h2>
+        <p style="color:var(--muted);margin-top:14px;font-size:1.08rem" data-ar="املأ النموذج وهنفتح لك واتساب برسالتك جاهزة — أو كلمنا مباشرة. احكيلنا عن مشروعك وهنرد عليك بعرض سعر مناسب لاحتياجك." data-en="Fill in the form and we'll open WhatsApp with your message ready — or message us directly. Tell us about your project and we'll reply with a quote tailored to your needs.">املأ النموذج وهنفتح لك واتساب برسالتك جاهزة — أو كلمنا مباشرة. احكيلنا عن مشروعك وهنرد عليك بعرض سعر مناسب لاحتياجك.</p>
+        <div class="wa-card">
+          <h3 data-ar="كلمنا واتساب مباشرة" data-en="Message us on WhatsApp">كلمنا واتساب مباشرة</h3>
+          <p><span class="wa-num">+20 101 730 1437</span></p>
+          <a class="btn btn-wa" id="waDirect" href="https://wa.me/201017301437" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+            <span data-ar="افتح واتساب" data-en="Open WhatsApp">افتح واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="quote" id="quoteForm" novalidate>
+        <p class="form-err" id="formErr" role="alert"></p>
+        <div class="field">
+          <label for="fName" data-ar="الاسم" data-en="Your name">الاسم</label>
+          <input id="fName" type="text" autocomplete="name" data-ph-ar="اسمك أو اسم شركتك" data-ph-en="Your name or company name" placeholder="اسمك أو اسم شركتك">
+        </div>
+        <div class="field">
+          <label for="fContact" data-ar="رقم موبايل أو بريد إلكتروني" data-en="Phone or email">رقم موبايل أو بريد إلكتروني</label>
+          <input id="fContact" type="text" autocomplete="tel" data-ph-ar="إزاي نوصلك؟" data-ph-en="How can we reach you?" placeholder="إزاي نوصلك؟">
+        </div>
+        <div class="field">
+          <label for="fType" data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
+          <select id="fType">
+            <option value="dashboard" data-ar="لوحة تحكم" data-en="Dashboard">لوحة تحكم</option>
+            <option value="system" data-ar="نظام إدارة" data-en="Business system">نظام إدارة</option>
+            <option value="website" data-ar="موقع إلكتروني" data-en="Website">موقع إلكتروني</option>
+            <option value="portfolio" data-ar="بورتفوليو" data-en="Portfolio">بورتفوليو</option>
+            <option value="app" data-ar="تطبيق موبايل" data-en="Mobile app">تطبيق موبايل</option>
+            <option value="other" data-ar="حاجة تانية" data-en="Something else">حاجة تانية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg" data-ar="احكيلنا عن مشروعك" data-en="Tell us about your project">احكيلنا عن مشروعك</label>
+          <textarea id="fMsg" data-ph-ar="مثال: عندي نادٍ وعايز نظام عضويات وحجوزات مع تطبيق للأعضاء…" data-ph-en="e.g. I run a club and need a membership &amp; booking system with a members app…" placeholder="مثال: عندي نادٍ وعايز نظام عضويات وحجوزات مع تطبيق للأعضاء…"></textarea>
+        </div>
+        <button class="btn btn-grad" type="submit">
+          <span data-ar="ابعت واطلب عرض سعر" data-en="Send &amp; request a quote">ابعت واطلب عرض سعر</span>
+        </button>
+        <p class="form-note" data-ar="هيفتح واتساب برسالتك جاهزة للإرسال إلى HERONIQ" data-en="This opens WhatsApp with your message ready to send to HERONIQ">هيفتح واتساب برسالتك جاهزة للإرسال إلى HERONIQ</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top" aria-label="HERONIQ">
+      <svg viewBox="0 0 48 56" aria-hidden="true">
+        <defs><linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="6" y1="3" x2="42" y2="53">
+          <stop offset="0" stop-color="#e06a9e"/><stop offset=".52" stop-color="#8475d6"/><stop offset="1" stop-color="#38a9c6"/>
+        </linearGradient></defs>
+        <path d="M24 3 42 9v17c0 13.5-7.6 22-18 27C13.6 48 6 39.5 6 26V9Z" fill="rgba(132,117,214,.08)" stroke="url(#lg2)" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M16.5 17h4.6v8.6h5.8V17h4.6v20h-4.6v-7.6h-5.8V37h-4.6Z" fill="url(#lg2)"/>
+      </svg>
+      <b>HERO<span>NIQ</span></b>
+    </a>
+    <p data-ar="أنظمة ذكية لشركات بتنمو — Angular · .NET · SQL" data-en="Smart systems for growing businesses — Angular · .NET · SQL">أنظمة ذكية لشركات بتنمو — Angular · .NET · SQL</p>
+    <a class="wa-link" href="https://wa.me/201017301437" target="_blank" rel="noopener">WhatsApp <span class="wa-num">+20 101 730 1437</span></a>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/201017301437" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA = "201017301437";
+  var lang = "ar";
+
+  // duplicate marquee content for a seamless loop
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  var titles = {
+    ar: "HERONIQ — أنظمة ولوحات تحكم وتطبيقات",
+    en: "HERONIQ — Dashboards, Systems, Websites & Apps"
+  };
+
+  function setLang(next){
+    lang = next;
+    var html = document.documentElement;
+    html.lang = next;
+    html.dir = next === "ar" ? "rtl" : "ltr";
+    document.title = titles[next];
+    document.getElementById("langAr").setAttribute("aria-pressed", next === "ar" ? "true" : "false");
+    document.getElementById("langEn").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+    var nodes = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < nodes.length; i++){
+      var v = nodes[i].getAttribute("data-" + next);
+      if (v !== null) nodes[i].textContent = v;
+    }
+    var phs = document.querySelectorAll("[data-ph-ar]");
+    for (var j = 0; j < phs.length; j++){
+      phs[j].placeholder = phs[j].getAttribute("data-ph-" + next) || "";
+    }
+    hideErr();
+  }
+  document.getElementById("langAr").addEventListener("click", function(){ setLang("ar"); });
+  document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
+
+  // mobile menu
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){
+    if (e.target.closest("a")){
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // quote form -> WhatsApp
+  var err = document.getElementById("formErr");
+  function hideErr(){ err.classList.remove("show"); err.textContent = ""; }
+  function showErr(msg){ err.textContent = msg; err.classList.add("show"); }
+
+  document.getElementById("quoteForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var contact = document.getElementById("fContact").value.trim();
+    var typeSel = document.getElementById("fType");
+    var type = typeSel.options[typeSel.selectedIndex].getAttribute("data-" + lang);
+    var msg = document.getElementById("fMsg").value.trim();
+
+    if (!name || !msg){
+      showErr(lang === "ar"
+        ? "من فضلك اكتب اسمك واحكيلنا عن مشروعك عشان نقدر نرد بعرض سعر مناسب."
+        : "Please add your name and tell us about your project so we can reply with the right quote.");
+      (!name ? document.getElementById("fName") : document.getElementById("fMsg")).focus();
+      return;
+    }
+    hideErr();
+    var lines = lang === "ar"
+      ? ["مرحبًا HERONIQ، عايز أطلب عرض سعر.", "الاسم: " + name]
+      : ["Hello HERONIQ, I'd like to request a quote.", "Name: " + name];
+    if (contact) lines.push((lang === "ar" ? "للتواصل: " : "Contact: ") + contact);
+    lines.push((lang === "ar" ? "نوع المشروع: " : "Project type: ") + type);
+    lines.push((lang === "ar" ? "تفاصيل المشروع: " : "Project details: ") + msg);
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener");
+  });
+})();
+</script>
+<script>
+/* Wispy ink-in-water smoke trailing the cursor — a real WebGL fluid
+   simulation (Navier-Stokes dye advection with vorticity confinement),
+   tuned to match the reference: fine curling tendrils, very low opacity,
+   muted pink/violet/cyan, fast dissipation, plain background when idle.
+   Desktop pointers only; touch, reduced-motion or no WebGL = no effect. */
+(function(){
+  var canvas = document.getElementById("smoke");
+  if (!canvas) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(pointer: fine)").matches){
+    canvas.remove();
+    return;
+  }
+
+  var gl = null;
+  try {
+    gl = canvas.getContext("webgl", {
+      alpha: true, depth: false, stencil: false,
+      antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false
+    }) || canvas.getContext("experimental-webgl", { alpha: true, premultipliedAlpha: false });
+  } catch (e) { gl = null; }
+  if (!gl){ canvas.remove(); return; }
+
+  var halfFloat = gl.getExtension("OES_texture_half_float");
+  var halfLinear = gl.getExtension("OES_texture_half_float_linear");
+  if (!halfFloat || !halfLinear){ canvas.remove(); return; }
+  var TEX_TYPE = halfFloat.HALF_FLOAT_OES;
+
+  /* ---------- tuning (deliberately subtle) ---------- */
+  var SIM_RES = 128;              // velocity field height (capped)
+  var DYE_RES = 512;              // dye field height (capped)
+  var DENSITY_DISSIPATION = 2.35; // strong part gone ~1s, invisible by ~2-3s
+  var VELOCITY_DISSIPATION = 1.55;
+  var PRESSURE_DISSIPATION = 0.8;
+  var PRESSURE_ITERATIONS = 20;
+  var CURL = 26;                  // vorticity: internal swirl / tendrils
+  var DYE_RADIUS = 0.0058;        // gaussian falloff; plume billows well beyond
+  var FORCE_RADIUS = 0.0042;
+  var DYE_STRENGTH = 0.5;         // low dye intensity, never a white core
+
+  /* Muted HERONIQ palette, hue-cycling slowly: pink -> violet -> cyan -> teal */
+  var PALETTE = [
+    [0.52, 0.21, 0.36],
+    [0.34, 0.29, 0.60],
+    [0.15, 0.41, 0.51],
+    [0.19, 0.37, 0.39]
+  ];
+  function paletteColor(t){
+    var n = PALETTE.length;
+    var x = ((t % 1) + 1) % 1 * n;
+    var i = Math.floor(x), f = x - i;
+    f = f * f * (3 - 2 * f);
+    var a = PALETTE[i % n], b = PALETTE[(i + 1) % n];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  }
+
+  /* ---------- shaders ---------- */
+  var VERT = [
+    "precision highp float;",
+    "attribute vec2 aPosition;",
+    "varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;",
+    "uniform vec2 texelSize;",
+    "void main(){",
+    "  vUv = aPosition * 0.5 + 0.5;",
+    "  vL = vUv - vec2(texelSize.x, 0.0);",
+    "  vR = vUv + vec2(texelSize.x, 0.0);",
+    "  vT = vUv + vec2(0.0, texelSize.y);",
+    "  vB = vUv - vec2(0.0, texelSize.y);",
+    "  gl_Position = vec4(aPosition, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  function frag(body){
+    return "precision highp float;\nprecision highp sampler2D;\n" +
+      "varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;\n" + body;
+  }
+
+  var SHADERS = {
+    advection: frag([
+      "uniform sampler2D uVelocity; uniform sampler2D uSource;",
+      "uniform vec2 texelSize; uniform float dt; uniform float dissipation;",
+      "void main(){",
+      "  vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;",
+      "  vec4 result = texture2D(uSource, coord);",
+      "  float decay = 1.0 + dissipation * dt;",
+      "  gl_FragColor = result / decay;",
+      "}"
+    ].join("\n")),
+    divergence: frag([
+      "uniform sampler2D uVelocity;",
+      "void main(){",
+      "  float L = texture2D(uVelocity, vL).x;",
+      "  float R = texture2D(uVelocity, vR).x;",
+      "  float T = texture2D(uVelocity, vT).y;",
+      "  float B = texture2D(uVelocity, vB).y;",
+      "  vec2 C = texture2D(uVelocity, vUv).xy;",
+      "  if (vL.x < 0.0) { L = -C.x; }",
+      "  if (vR.x > 1.0) { R = -C.x; }",
+      "  if (vT.y > 1.0) { T = -C.y; }",
+      "  if (vB.y < 0.0) { B = -C.y; }",
+      "  float div = 0.5 * (R - L + T - B);",
+      "  gl_FragColor = vec4(div, 0.0, 0.0, 1.0);",
+      "}"
+    ].join("\n")),
+    curl: frag([
+      "uniform sampler2D uVelocity;",
+      "void main(){",
+      "  float L = texture2D(uVelocity, vL).y;",
+      "  float R = texture2D(uVelocity, vR).y;",
+      "  float T = texture2D(uVelocity, vT).x;",
+      "  float B = texture2D(uVelocity, vB).x;",
+      "  float vorticity = R - L - T + B;",
+      "  gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);",
+      "}"
+    ].join("\n")),
+    vorticity: frag([
+      "uniform sampler2D uVelocity; uniform sampler2D uCurl;",
+      "uniform float curl; uniform float dt;",
+      "void main(){",
+      "  float L = texture2D(uCurl, vL).x;",
+      "  float R = texture2D(uCurl, vR).x;",
+      "  float T = texture2D(uCurl, vT).x;",
+      "  float B = texture2D(uCurl, vB).x;",
+      "  float C = texture2D(uCurl, vUv).x;",
+      "  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));",
+      "  force /= length(force) + 0.0001;",
+      "  force *= curl * C;",
+      "  force.y *= -1.0;",
+      "  vec2 velocity = texture2D(uVelocity, vUv).xy;",
+      "  velocity += force * dt;",
+      "  velocity = clamp(velocity, vec2(-1000.0), vec2(1000.0));",
+      "  gl_FragColor = vec4(velocity, 0.0, 1.0);",
+      "}"
+    ].join("\n")),
+    pressure: frag([
+      "uniform sampler2D uPressure; uniform sampler2D uDivergence;",
+      "void main(){",
+      "  float L = texture2D(uPressure, vL).x;",
+      "  float R = texture2D(uPressure, vR).x;",
+      "  float T = texture2D(uPressure, vT).x;",
+      "  float B = texture2D(uPressure, vB).x;",
+      "  float divergence = texture2D(uDivergence, vUv).x;",
+      "  float pressure = (L + R + B + T - divergence) * 0.25;",
+      "  gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);",
+      "}"
+    ].join("\n")),
+    gradientSubtract: frag([
+      "uniform sampler2D uPressure; uniform sampler2D uVelocity;",
+      "void main(){",
+      "  float L = texture2D(uPressure, vL).x;",
+      "  float R = texture2D(uPressure, vR).x;",
+      "  float T = texture2D(uPressure, vT).x;",
+      "  float B = texture2D(uPressure, vB).x;",
+      "  vec2 velocity = texture2D(uVelocity, vUv).xy;",
+      "  velocity.xy -= vec2(R - L, T - B);",
+      "  gl_FragColor = vec4(velocity, 0.0, 1.0);",
+      "}"
+    ].join("\n")),
+    splat: frag([
+      "uniform sampler2D uTarget;",
+      "uniform float aspectRatio; uniform vec3 color;",
+      "uniform vec2 point; uniform float radius;",
+      "void main(){",
+      "  vec2 p = vUv - point;",
+      "  p.x *= aspectRatio;",
+      "  vec3 splat = exp(-dot(p, p) / radius) * color;",
+      "  vec3 base = texture2D(uTarget, vUv).xyz;",
+      "  gl_FragColor = vec4(base + splat, 1.0);",
+      "}"
+    ].join("\n")),
+    clear: frag([
+      "uniform sampler2D uTexture; uniform float value;",
+      "void main(){ gl_FragColor = value * texture2D(uTexture, vUv); }"
+    ].join("\n")),
+    display: frag([
+      "uniform sampler2D uTexture;",
+      "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+      "void main(){",
+      "  vec3 dye = max(texture2D(uTexture, vUv).rgb, vec3(0.0));",
+      /* Soft tonemap with a hard ceiling: densest patches stay ~45% and",
+         far dimmer than the white headline; a white blob is impossible. */
+      "  vec3 c = (1.0 - exp(-dye * 0.95)) * 0.46;",
+      "  float a = clamp(max(max(c.r, c.g), c.b) * 1.6, 0.0, 0.62);",
+      "  a += (hash(gl_FragCoord.xy) - 0.5) * 0.012;", /* dither vs banding */
+      "  if (a < 0.004) { gl_FragColor = vec4(0.0); return; }",
+      "  gl_FragColor = vec4(c / a, a);",
+      "}"
+    ].join("\n"))
+  };
+
+  function compile(type, source){
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, source);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  var vertShader = compile(gl.VERTEX_SHADER, VERT);
+  if (!vertShader){ canvas.remove(); return; }
+
+  function makeProgram(fragSource){
+    var fs = compile(gl.FRAGMENT_SHADER, fragSource);
+    if (!fs) return null;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vertShader);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    var uniforms = {};
+    var count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < count; i++){
+      var name = gl.getActiveUniform(prog, i).name;
+      uniforms[name] = gl.getUniformLocation(prog, name);
+    }
+    return { program: prog, uniforms: uniforms,
+             bind: function(){ gl.useProgram(prog); } };
+  }
+
+  var programs = {};
+  for (var key in SHADERS){
+    programs[key] = makeProgram(SHADERS[key]);
+    if (!programs[key]){ canvas.remove(); return; }
+  }
+
+  /* Fullscreen quad */
+  var quadBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+  var quadIndex = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, quadIndex);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.enableVertexAttribArray(0);
+
+  function blit(target){
+    if (target == null){
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    } else {
+      gl.viewport(0, 0, target.width, target.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+    }
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function createFBO(w, h){
+    gl.activeTexture(gl.TEXTURE0);
+    var texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, TEX_TYPE, null);
+    var fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    return {
+      texture: texture, fbo: fbo, width: w, height: h,
+      texelSizeX: 1 / w, texelSizeY: 1 / h, ok: ok,
+      attach: function(id){
+        gl.activeTexture(gl.TEXTURE0 + id);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        return id;
+      }
+    };
+  }
+
+  function createDoubleFBO(w, h){
+    var fbo1 = createFBO(w, h), fbo2 = createFBO(w, h);
+    return {
+      width: w, height: h,
+      texelSizeX: fbo1.texelSizeX, texelSizeY: fbo1.texelSizeY,
+      ok: fbo1.ok && fbo2.ok,
+      get read(){ return fbo1; },
+      get write(){ return fbo2; },
+      swap: function(){ var t = fbo1; fbo1 = fbo2; fbo2 = t; }
+    };
+  }
+
+  function deleteFBO(f){
+    if (!f) return;
+    if (f.read){ deleteFBO(f.read); deleteFBO(f.write); return; }
+    gl.deleteTexture(f.texture);
+    gl.deleteFramebuffer(f.fbo);
+  }
+
+  function resolution(base, maxW){
+    var aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+    var w, h;
+    if (aspect < 1){ w = base; h = Math.round(base / aspect); }
+    else { w = Math.round(base * aspect); h = base; }
+    if (w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+    return { width: Math.max(w, 2), height: Math.max(h, 2) };
+  }
+
+  var dye, velocity, divergence, curlFBO, pressure;
+  function initFramebuffers(){
+    var sim = resolution(SIM_RES, 320);
+    var dyeRes = resolution(DYE_RES, 1024);
+    canvas.width = dyeRes.width;
+    canvas.height = dyeRes.height;
+    deleteFBO(dye); deleteFBO(velocity); deleteFBO(divergence);
+    deleteFBO(curlFBO); deleteFBO(pressure);
+    dye = createDoubleFBO(dyeRes.width, dyeRes.height);
+    velocity = createDoubleFBO(sim.width, sim.height);
+    divergence = createFBO(sim.width, sim.height);
+    curlFBO = createFBO(sim.width, sim.height);
+    pressure = createDoubleFBO(sim.width, sim.height);
+    return dye.ok && velocity.ok && divergence.ok && curlFBO.ok && pressure.ok;
+  }
+
+  if (!initFramebuffers()){ canvas.remove(); return; }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      if (!initFramebuffers()){ canvas.remove(); }
+    }, 180);
+  });
+
+  /* ---------- splats from pointer movement ---------- */
+  var pending = [];
+  var lastX = null, lastY = null, lastMoveT = 0, lastActiveT = 0;
+  var colorPhase = Math.random();
+
+  function queueSplat(x, y, vx, vy, dyeAmount){
+    pending.push({ x: x, y: y, vx: vx, vy: vy, dye: dyeAmount });
+    if (pending.length > 40) pending.shift();
+  }
+
+  function applySplat(s){
+    var aspect = canvas.width / canvas.height;
+    var col = paletteColor(colorPhase);
+    /* velocity injection */
+    var p = programs.splat;
+    p.bind();
+    gl.uniform1i(p.uniforms.uTarget, velocity.read.attach(0));
+    gl.uniform1f(p.uniforms.aspectRatio, aspect);
+    gl.uniform2f(p.uniforms.point, s.x, s.y);
+    gl.uniform3f(p.uniforms.color, s.vx, s.vy, 0);
+    gl.uniform1f(p.uniforms.radius, FORCE_RADIUS);
+    blit(velocity.write);
+    velocity.swap();
+    /* dye injection */
+    p.bind();
+    gl.uniform1i(p.uniforms.uTarget, dye.read.attach(0));
+    gl.uniform1f(p.uniforms.aspectRatio, aspect);
+    gl.uniform2f(p.uniforms.point, s.x, s.y);
+    gl.uniform3f(p.uniforms.color,
+      col[0] * s.dye, col[1] * s.dye, col[2] * s.dye);
+    gl.uniform1f(p.uniforms.radius, DYE_RADIUS);
+    blit(dye.write);
+    dye.swap();
+  }
+
+  window.addEventListener("pointermove", function(e){
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    var now = performance.now();
+    var x = e.clientX, y = e.clientY;
+    if (lastX === null){ lastX = x; lastY = y; lastMoveT = now; return; }
+    var dx = x - lastX, dy = y - lastY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var dtMs = Math.max(now - lastMoveT, 1);
+    if (dist < 3) return;
+    var speed = dist / dtMs * 1000; /* px per second */
+    /* Slow/medium movement builds the densest plume; fast flicks spread
+       the dye thin and barely show — as on the reference. */
+    var dyeAmount = DYE_STRENGTH * Math.min(1.15, Math.max(0.22, 430 / (speed + 190)));
+    var force = Math.min(58, Math.max(11, speed * 0.075));
+    var ux = dx / dist, uy = dy / dist;
+    var spacing = Math.min(56, Math.max(19, speed * 0.05));
+    var steps = Math.max(1, Math.min(10, Math.round(dist / spacing)));
+    for (var i = 1; i <= steps; i++){
+      var px = lastX + dx * i / steps;
+      var py = lastY + dy * i / steps;
+      queueSplat(
+        px / window.innerWidth,
+        1 - py / window.innerHeight,
+        ux * force,
+        -uy * force,
+        dyeAmount
+      );
+    }
+    colorPhase += dist * 0.00022 + dtMs * 0.000004; /* slow hue drift along the plume */
+    lastX = x; lastY = y; lastMoveT = now; lastActiveT = now;
+    start();
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", function(){ lastX = lastY = null; });
+  window.addEventListener("blur", function(){ lastX = lastY = null; });
+
+  /* ---------- simulation step ---------- */
+  function step(dt){
+    gl.disable(gl.BLEND);
+
+    var p = programs.curl;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(0));
+    blit(curlFBO);
+
+    p = programs.vorticity;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(0));
+    gl.uniform1i(p.uniforms.uCurl, curlFBO.attach(1));
+    gl.uniform1f(p.uniforms.curl, CURL);
+    gl.uniform1f(p.uniforms.dt, dt);
+    blit(velocity.write);
+    velocity.swap();
+
+    p = programs.divergence;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(0));
+    blit(divergence);
+
+    p = programs.clear;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uTexture, pressure.read.attach(0));
+    gl.uniform1f(p.uniforms.value, PRESSURE_DISSIPATION);
+    blit(pressure.write);
+    pressure.swap();
+
+    p = programs.pressure;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uDivergence, divergence.attach(0));
+    for (var i = 0; i < PRESSURE_ITERATIONS; i++){
+      gl.uniform1i(p.uniforms.uPressure, pressure.read.attach(1));
+      blit(pressure.write);
+      pressure.swap();
+    }
+
+    p = programs.gradientSubtract;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uPressure, pressure.read.attach(0));
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(1));
+    blit(velocity.write);
+    velocity.swap();
+
+    p = programs.advection;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    if (!p.uniforms.dyeTexelSize) { /* velocity pass */ }
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(0));
+    gl.uniform1i(p.uniforms.uSource, velocity.read.attach(0));
+    gl.uniform1f(p.uniforms.dt, dt);
+    gl.uniform1f(p.uniforms.dissipation, VELOCITY_DISSIPATION);
+    blit(velocity.write);
+    velocity.swap();
+
+    /* dye advection uses the velocity field's texel size for displacement */
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+    gl.uniform1i(p.uniforms.uVelocity, velocity.read.attach(0));
+    gl.uniform1i(p.uniforms.uSource, dye.read.attach(1));
+    gl.uniform1f(p.uniforms.dt, dt);
+    gl.uniform1f(p.uniforms.dissipation, DENSITY_DISSIPATION);
+    blit(dye.write);
+    dye.swap();
+  }
+
+  function render(){
+    var p = programs.display;
+    p.bind();
+    gl.uniform2f(p.uniforms.texelSize, dye.texelSizeX, dye.texelSizeY);
+    gl.uniform1i(p.uniforms.uTexture, dye.read.attach(0));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    blit(null);
+  }
+
+  var running = false, lastT = 0;
+  function start(){
+    if (!running && !document.hidden){
+      running = true;
+      lastT = performance.now();
+      requestAnimationFrame(frame);
+    }
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){
+      running = false;
+      lastX = lastY = null;
+    } else if (performance.now() - lastActiveT < 3000){
+      start();
+    }
+  });
+
+  function frame(now){
+    if (document.hidden){ running = false; return; }
+    var dt = Math.min((now - lastT) / 1000, 1 / 30);
+    lastT = now;
+    if (dt > 0){
+      while (pending.length) applySplat(pending.shift());
+      step(dt);
+      render();
+    }
+    /* Keep simulating while the smoke dissipates, then stop completely
+       so an idle page costs nothing and the background is plain. */
+    if (now - lastActiveT < 3400){
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+  }
+})();
+</script>
+</body>
+</html>
